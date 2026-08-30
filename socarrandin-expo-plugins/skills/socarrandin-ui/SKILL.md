@@ -1,59 +1,85 @@
 ---
 name: socarrandin-ui
-description: Usar al agregar o editar pantallas, botones, inputs, selects, grids, search fields, textos o cualquier elemento UI en apps del monorepo socarrandin-expo-ecosystem (apps/percentil, apps/trici-go-driver, apps/ipv-app o cualquier app que dependa de @socarrandin/ui). Obliga a importar la UI desde @socarrandin/ui en lugar de reimplementar controles con Pressable/TextInput/Text crudos o colores hardcodeados. Triggers: escribir Button, Input, Select, RadioGroup, SearchField, Grid, Switch, Text, InputOTP, o cualquier Pressable estilado.
+description: 'Use when adding or editing screens, buttons, inputs, forms, search fields, lists, or any UI element in this monorepo''s apps (apps/percentil, apps/trici-go-driver, or any app that depends on @socarrandin/ui). Mandates importing UI from @socarrandin/ui instead of reimplementing controls with raw Pressable/TextInput/Text or hardcoding colors. Triggers: writing Button, Input, RadioGroup, SearchField, Grid, Card, Switch, Text, status badges, form fields, or any styled Pressable.'
 ---
 
 # socarrandin-ui
 
-## Regla de oro
+## Core Rule
 
-**Todo control, input, botón, form field y superficie temada en código de app DEBE venir de `@socarrandin/ui`.** Nunca reimplementar lo que el package provee. Componentes locales propios (ej. `Card`, `Section`, `Segmented`, `StatusBadge`) deben componerse DESDE primitivas del ui (`Grid`, `RadioGroup`, `Text`, `useAppColors`), no desde `StyleSheet` + hex a mano.
+**Every control, input, button, form field, and themed surface in app code MUST come from `@socarrandin/ui`.** Never reimplement what the package provides. Custom local components (e.g. `Card`, `Section`, `Segmented`, `StatusBadge`) must be composed FROM ui primitives (`Grid`, `RadioGroup`, `Text`, `useAppColors`), not from scratch `StyleSheet` + hex colors.
 
-Violar la letra de esta regla es violar su espíritu.
+Violating the letter of this rule is violating the spirit of this rule.
 
-## Cuándo usar
+## When to Use
 
-- Cualquier `Pressable` en código de app → casi siempre un `Button` (o `RadioGroup.Item`)
-- Cualquier `TextInput` → un `Input` (o `FormTextField` dentro de forms RHF)
-- Cualquier texto con color hex → tokens de `useAppColors()` (o `brand.*` en paleta de percentil para colores de marca)
-- Cualquier buscador → `SearchField` (compound: `.Group`, `.SearchIcon`, `.Input`, `.ClearButton`)
-- Cualquier layout de grilla → `Grid` + `Grid.Item` (los hijos DEBEN ser `Grid.Item`, no views crudas)
-- Cualquier selector exclusivo → `RadioGroup` + `RadioGroup.Item` + `Radio` (o `FormRadioGroupField` en forms RHF)
-- Cualquier selector modal → `Select` (compound: `.Trigger`, `.Value`, `.Portal`, `.Overlay`, `.Content`, `.Item`)
-- Cualquier botón icono+label → `Button` con hijo `<Button.Label>`
-- Cualquier entrada de código OTP → `InputOTP` (compound: `.Group`, `.Slot`, `.Separator`)
-- Cualquier texto → `Text` con `type` tipográfico (o `Text.Heading`, `Text.Paragraph`)
-- Cualquier form screen → react-hook-form + zod + campos `Form*` (ver socarrandin-forms)
+- Any `Pressable` in app code → it's almost always a `Button` (or `RadioGroup.Item`)
+- Any `TextInput` → it's an `Input` (or `FormTextField` inside RHF forms)
+- Any text styled with hex color → use `useAppColors()` tokens (or `brand.*` in percentil's palette for brand-only colors)
+- Any search box → `SearchField` (compound: `.Group`, `.SearchIcon`, `.Input`, `.ClearButton`)
+- Any grid layout → `Grid` + `Grid.Item` (children MUST be `Grid.Item`, not raw views)
+- Any exclusive option picker → `RadioGroup` + `RadioGroup.Item` + `Radio` (or `FormRadioGroupField` in RHF forms)
+- Any button with icon+label → `Button` with `<Button.Label>` child
+- Any card/container with sections → `Card` (compound: `.Header`, `.Body`, `.Title`, `.Description`, `.Footer`)
+- Any pressable with visual feedback → `PressableFeedback` (compound: `.Scale`, `.Highlight`, `.Ripple`)
+- Any form screen → react-hook-form + zod + `Form*` fields (`FormTextField`, `FormBirthDayField`, `FormRadioGroupField`, ...)
 
-## Catálogo (qué existe en packages/ui)
+## Catalog (what exists in packages/ui)
 
-| Necesidad | Usar | Notas |
-|---|---|---|
-| Botón | `Button` (compound `Button.Label`) | variants: primary, secondary, tertiary, outline, ghost, danger, danger-soft; sizes sm/md/lg; `isIconOnly` |
-| Text input (no controlado) | `Input` | `variant` "primary" (field) / "secondary" (default); hereda estado del contexto FormField |
-| Input con prefijo/sufijo | `InputGroup` (compound `.Prefix`, `.Suffix`, `.Input`) | afijos decorativos con `isDecorative` |
-| Área de texto | `TextArea` | multiline, height 128 |
-| Select modal | `Select` (compound) | `value: {value,label}`, `onValueChange`; `.Trigger`, `.Value` (placeholder), `.TriggerIndicator`, `.Portal`, `.Overlay`, `.Content`, `.Item` (`value`,`label`), `.ItemLabel`, `.ItemDescription`, `.ItemIndicator` |
-| OTP | `InputOTP` (compound) | `maxLength`, `onComplete`, `pattern`, `pasteTransformer`; `.Group`, `.Slot` (index), `.Separator` |
-| Radio group (controlado) | `RadioGroup` + `RadioGroup.Item` + `Radio` | compound: `<RadioGroup value onValueChange>...` |
-| Radio cards | `RadioButtonGroup` | compound `.Item`, `.ItemContent`, `.ItemBackground` |
-| Buscador | `SearchField` (compound) | `.Group`, `.SearchIcon`, `.Input`, `.ClearButton`; controlado: `value` + `onChange` |
+| Need | Use | Notes |
+|------|-----|-------|
+| Button | `Button` (compound `Button.Label`) | variants: primary, secondary, tertiary, outline, ghost, danger, danger-soft; sizes sm/md/lg; `isIconOnly` |
+| Card | `Card` (compound `.Header`, `.Body`, `.Title`, `.Description`, `.Footer`) | variants: default, secondary, tertiary, transparent; extends Surface |
+| Pressable with feedback | `PressableFeedback` (compound `.Scale`, `.Highlight`, `.Ripple`) | `isDisabled`, `animation` config; wraps children with scale-on-press |
+| Text input (uncontrolled) | `Input` | via `SearchField.Input` or standalone |
+| Text input (RHF) | `FormTextField` | `control`, `name`, `label`, `endContent` |
+| Date (RHF) | `FormBirthDayField` | `output="iso"` |
+| Radio group (RHF) | `FormRadioGroupField` | options: {value, label, description?, icon?} |
+| Radio group (controlled) | `RadioGroup` + `RadioGroup.Item` + `Radio` | compound: `<RadioGroup value onValueChange><RadioGroup.Item value>...<Radio/></RadioGroup.Item></RadioGroup>` |
+| Search | `SearchField` (compound) | `.Group`, `.SearchIcon`, `.Input`, `.ClearButton`; controlled: `value` + `onChange` |
 | Switch | `Switch` | `isSelected` + `onSelectedChange` |
-| Grid | `Grid` + `Grid.Item` | `columns`, `gap`; hijos deben ser `Grid.Item` |
-| Texto | `Text` (compound `.Heading`, `.Paragraph`, `.Code`) | `type`: h1-h6, body, body-sm, body-xs, code; `color` "default"/"muted"; `weight`; `truncate` |
-| Colores | `useAppColors()` | token object (accent, danger, muted, surface, border, ...); brand colors de percentil vía `@/theme/palette` `brand` |
+| Grid | `Grid` + `Grid.Item` | `columns`, `gap`; children must be `Grid.Item` |
+| Colors | `useAppColors()` | token object (accent, danger, muted, surface, border, ...); percentil brand colors via `@/theme/palette` `brand` |
+| Text | `Text` | styled via style prop |
 | Toast | `useToast()` | `toast.show(msg)` |
 
-## Patrones correctos
+## Correct Patterns
 
 ```tsx
-// Botón con icono + label
+// Button with icon + label
 <Button size="lg" onPress={submit} isDisabled={busy}>
   <Calculator size={22} color="#FFFFFF" />
   <Button.Label>{t("home:newMeasurement")}</Button.Label>
 </Button>
 
-// Radio cards controladas (grilla de 2)
+// Card with sections
+<Card variant="secondary">
+  <Card.Body>
+    <Card.Title>Nombre del paciente</Card.Title>
+    <Card.Description>Descripción breve del contenido</Card.Description>
+  </Card.Body>
+  <Card.Footer>
+    <Button variant="primary"><Button.Label>Ver detalle</Button.Label></Button>
+  </Card.Footer>
+</Card>
+
+// PressableFeedback with highlight + scale on a card
+<PressableFeedback onPress={openDetail}>
+  <PressableFeedback.Highlight />
+  <Card variant="default">
+    <Card.Body>
+      <Card.Title>Tarjeta presionable</Card.Title>
+    </Card.Body>
+  </Card>
+</PressableFeedback>
+
+// PressableFeedback with ripple (Android-style)
+<PressableFeedback onPress={handlePress}>
+  <PressableFeedback.Ripple animation={{ backgroundColor: colors.accent }} />
+  <View style={styles.content}>...</View>
+</PressableFeedback>
+
+// Controlled radio cards (grid of 2)
 <RadioGroup value={value ?? undefined} onValueChange={(v) => onChange(v as T)}>
   <Grid columns={2} gap={4}>
     {options.map((opt) => (
@@ -67,7 +93,7 @@ Violar la letra de esta regla es violar su espíritu.
   </Grid>
 </RadioGroup>
 
-// Buscador
+// Search field
 <SearchField value={query} onChange={setQuery}>
   <SearchField.Group>
     <SearchField.SearchIcon />
@@ -75,54 +101,36 @@ Violar la letra de esta regla es violar su espíritu.
     <SearchField.ClearButton />
   </SearchField.Group>
 </SearchField>
-
-// Select modal
-<Select value={selected} onValueChange={setSelected}>
-  <Select.Trigger>
-    <Select.Value placeholder={t("ui:select.placeholder")} />
-    <Select.TriggerIndicator />
-  </Select.Trigger>
-  <Select.Portal>
-    <Select.Overlay />
-    <Select.Content>
-      {options.map((o) => (
-        <Select.Item key={o.value} value={o.value} label={o.label}>
-          <Select.ItemLabel />
-          <Select.ItemDescription>{o.description}</Select.ItemDescription>
-          <Select.ItemIndicator />
-        </Select.Item>
-      ))}
-    </Select.Content>
-  </Select.Portal>
-</Select>
 ```
 
-## Anti-patterns (encontrados en el wild — prohibidos)
+## Anti-Patterns (found in the wild — forbidden)
 
 | Anti-pattern | Fix |
 |---|---|
-| `Pressable` + estilos propios como botón | `Button` (elegir variant) |
-| `TextInput` + wrapper de icono de búsqueda manual | `SearchField` |
-| Hijos de `Grid` que no son `Grid.Item` | envolver cada celda en `Grid.Item` |
-| Radio cards con Pressable propio + `accessibilityRole="radio"` | `RadioGroup` + `RadioGroup.Item` + `Radio` |
-| Selector modal hecho con Modal + lista manual | `Select` compound |
-| OTP hecho con N TextInputs | `InputOTP` |
-| Colores hex hardcodeados tipo `#5B6478` | tokens de `useAppColors()` (`colors.muted`) |
-| Submit gate manual (`canSubmit` boolean) | `handleSubmit(schema-validated-callback)` vía RHF |
-| Duplicar controles del ui en `src/components/` local | borrar archivo local; importar de `@socarrandin/ui` |
+| `Pressable` + custom styles as a button | `Button` (pick variant) |
+| `TextInput` + manual search icon wrapper | `SearchField` |
+| `Grid` children that are not `Grid.Item` | wrap each cell in `Grid.Item` |
+| Custom Pressable radio cards with `accessibilityRole="radio"` | `RadioGroup` + `RadioGroup.Item` + `Radio` |
+| Hardcoded hex `#5B6478`-style text colors | `useAppColors()` tokens (`colors.muted`) |
+| Custom submit gate (`canSubmit` boolean) | `handleSubmit(schema-validated-callback)` via RHF |
+| Duplicating ui controls in `src/components/` | delete local file; import from `@socarrandin/ui` |
+| View + StyleSheet as card container | `Card` (wraps Surface, has compound sections) |
+| Pressable + manual scale/opacity feedback | `PressableFeedback` (built-in Reanimated scale + overlays) |
+| `View` with `onPress` + highlight overlay hack | `PressableFeedback` + `.Highlight` or `.Ripple` |
 
-## Errores comunes
+## Common Mistakes
 
-- Olvidar `Grid.Item`: las celdas colapsan a full width. Todo hijo directo de `Grid` debe ser `Grid.Item`.
-- Hijos de `RadioGroup.Item`: poner contenido + `<Radio />` trailing adentro; nunca estilar la raíz `RadioGroup` con column layout esperando sobreescribir los items — usar `Grid` para grids de cards.
-- `SearchField.Input` placeholder: pasar `placeholder` explícito (el default del package es su propio resource key `ui:forms.searchPlaceholder`, ausente en percentil).
-- Estilos en `StyleSheet.create` a nivel módulo no pueden llamar `useAppColors()` — construir arrays de estilos dentro del componente (patrón: `[styles.base, { color: colors.muted }]`).
-- `Button` con `variant="outline"` + height custom alto: mantener `height` en style prop, no en lógica de border del `StyleSheet` (la variant setea el border).
-- `Select` usa `value: { value, label }` (objeto), no string plano.
-- `Text` default es `body`: títulos con `type="h2"` etc. o `Text.Heading`.
+- Forgetting `Grid.Item`: cells collapse to full width. Every direct child of `Grid` must be `Grid.Item`.
+- `RadioGroup.Item` children: put content + trailing `<Radio />` inside; never style `RadioGroup` root with column layout expecting to override item rows — use `Grid` for card grids.
+- `SearchField.Input` placeholder: pass `placeholder` explicitly (the package default is its own `ui:forms.searchPlaceholder` resource key, absent in percentil).
+- Styles in module-level `StyleSheet.create` cannot call `useAppColors()` — build style arrays inside the component (pattern: `[styles.base, { color: colors.muted }]`).
+- `Button` with `variant="outline"` + tall custom height: keep `height` in style prop, not in `StyleSheet` border logic (variant sets border).
+- `Card` without sections: always wrap content in `Card.Body`, title in `Card.Title`, etc. — don't put raw `Text` directly inside `Card`.
+- `PressableFeedback` with `style` function: the `style` prop is forwarded to inner `Pressable` (supports function form), but animated styles go through `animation` config, not `style`.
+- `PressableFeedback.Highlight`/`.Ripple` without `PressableFeedback` root: these compound parts depend on context — must be nested inside `PressableFeedback`.
 
-## Verificación
+## Verification
 
-- `npm run typecheck` y `npm run lint` limpios (desde raíz del repo)
-- `git grep -l "Pressable" apps/*/src` solo debe matchear internals de packages/ui o list-row pressables que envuelven cards no-botón — uso botón-like debe ser `Button`
-- No debe haber imports de `TextInput` fuera de packages/ui en código de app
+- `npm run typecheck` and `npm run lint` clean (from repo root)
+- `git grep -l "Pressable" apps/*/src` should only match `packages/ui` internals or list-row pressables that legitimately wrap non-button cards — button-like usage must be `Button`
+- No `TextInput` imports outside packages/ui in app code

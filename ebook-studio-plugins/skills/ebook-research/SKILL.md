@@ -1,6 +1,6 @@
 ---
 name: ebook-research
-description: Investiga nicho en Amazon (mercado del state.json): competencia, demanda, sub-nichos, precio, keywords ganadoras. Usar tras ebook-idea o cuando se pide "investiga el nicho".
+description: 'Investiga nicho en Amazon (mercado del state.json): competencia, demanda, sub-nichos, precio, keywords ganadoras. Usar tras ebook-idea o cuando se pide "investiga el nicho".'
 ---
 
 # ebook-research

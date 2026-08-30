@@ -1,6 +1,6 @@
 ---
 name: socarrandin-forms
-description: Usar al construir pantallas de formulario en apps del monorepo socarrandin-expo-ecosystem. Obliga a react-hook-form + zod (@hookform/resolvers/zod) con los campos Form* de @socarrandin/ui en lugar de inputs crudos o gates manuales de submit. Triggers: escribir un form screen, FormTextField, FormSelectField, FormDateField, FormBirthDayField, FormOtpField, FormRadioGroupField, handleSubmit, validación con zod, `canSubmit`.
+description: 'Usar al construir pantallas de formulario en apps del monorepo socarrandin-expo-ecosystem. Obliga a react-hook-form + zod (@hookform/resolvers/zod) con los campos Form* de @socarrandin/ui en lugar de inputs crudos o gates manuales de submit. Triggers: escribir un form screen, FormTextField, FormSelectField, FormDateField, FormBirthDayField, FormOtpField, FormRadioGroupField, handleSubmit, validación con zod, `canSubmit`.'
 ---
 
 # socarrandin-forms

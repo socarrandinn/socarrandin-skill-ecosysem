@@ -1,6 +1,6 @@
 ---
 name: socarrandin-upload
-description: Usar al implementar subida de imágenes o documentos en apps del monorepo socarrandin-expo-ecosystem. Obliga a los componentes de upload de @socarrandin/ui (ImageGridUploader, AvatarUploader, CropModal, PickSourceSheet) y hooks (useImageGridUpload, useUploadImages, useImageUri) en lugar de expo-image-picker/document-picker crudos. Triggers: subir imágenes, galería, grid de fotos, crop, avatar, documentos, picker de cámara, UploadProgress.
+description: 'Usar al implementar subida de imágenes o documentos en apps del monorepo socarrandin-expo-ecosystem. Obliga a los componentes de upload de @socarrandin/ui (ImageGridUploader, AvatarUploader, CropModal, PickSourceSheet) y hooks (useImageGridUpload, useUploadImages, useImageUri) en lugar de expo-image-picker/document-picker crudos. Triggers: subir imágenes, galería, grid de fotos, crop, avatar, documentos, picker de cámara, UploadProgress.'
 ---
 
 # socarrandin-upload

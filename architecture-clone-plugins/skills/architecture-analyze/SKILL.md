@@ -1,6 +1,6 @@
 ---
 name: architecture-analyze
-description: Use cuando hay que analizar la arquitectura de un proyecto y clonar sus convenciones: "clona la arquitectura", "analiza este proyecto", "¿cómo se construye este proyecto?". Produce resumen de patrones + state.json.
+description: 'Use cuando hay que analizar la arquitectura de un proyecto y clonar sus convenciones: "clona la arquitectura", "analiza este proyecto", "¿cómo se construye este proyecto?". Produce resumen de patrones + state.json.'
 ---
 
 # architecture-analyze

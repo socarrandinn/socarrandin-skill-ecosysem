@@ -1,6 +1,6 @@
 ---
 name: ebook-edit
-description: Revisión editorial del manuscrito: coherencia, repeticiones, frases robóticas, TOC, front/back matter, metadatos de estilo. Usar tras write o "revisa el libro".
+description: 'Revisión editorial del manuscrito: coherencia, repeticiones, frases robóticas, TOC, front/back matter, metadatos de estilo. Usar tras write o "revisa el libro".'
 ---
 
 # ebook-edit

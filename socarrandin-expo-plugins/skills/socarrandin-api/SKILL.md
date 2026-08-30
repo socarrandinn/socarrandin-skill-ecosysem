@@ -1,6 +1,6 @@
 ---
 name: socarrandin-api
-description: Usar al hacer peticiones HTTP, autenticación, sesión, cache de datos o subida a storage en apps del monorepo socarrandin-expo-ecosystem. Obliga a los clients de @socarrandin/api (authApi, driverApi, resourcesApi, apiFetch/getJson/sendJson) + react-query con createQueryClient en lugar de fetch crudo. Triggers: login, register, OTP, forgot password, getMe, queries de datos, mutaciones, subir archivos, tokens, refresh, BackendErrorPayload.
+description: 'Usar al hacer peticiones HTTP, autenticación, sesión, cache de datos o subida a storage en apps del monorepo socarrandin-expo-ecosystem. Obliga a los clients de @socarrandin/api (authApi, driverApi, resourcesApi, apiFetch/getJson/sendJson) + react-query con createQueryClient en lugar de fetch crudo. Triggers: login, register, OTP, forgot password, getMe, queries de datos, mutaciones, subir archivos, tokens, refresh, BackendErrorPayload.'
 ---
 
 # socarrandin-api

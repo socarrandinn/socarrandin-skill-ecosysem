@@ -1,0 +1,22 @@
+{
+  "name": "vida-en-historias-plugins",
+  "version": "1.0.0",
+  "description": "Convierte recuerdos cotidianos de pareja en memorias y guiones visuales sin inventar hechos.",
+  "author": { "name": "socarrandin" },
+  "license": "MIT",
+  "keywords": ["memoir", "storytelling", "couple", "carousel", "manga", "short-video"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vida en Historias",
+    "shortDescription": "Memorias de pareja convertidas en historias",
+    "longDescription": "Documenta momentos cotidianos con fidelidad y los transforma en relatos profesionales, carruseles, manga o videos cortos.",
+    "developerName": "socarrandin",
+    "category": "Writing",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Quiero documentar algo que vivimos hoy.",
+      "Convierte este recuerdo en una historia.",
+      "Adapta esta historia a un carrusel y un video corto."
+    ]
+  }
+}

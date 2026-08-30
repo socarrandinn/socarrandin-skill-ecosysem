@@ -1,6 +1,6 @@
 ---
 name: architecture-generate
-description: Use cuando existe un resumen de arquitectura (architecture-summary.md + state.json en .architecture-clone/) y hay que generar el SKILL.md de convenciones del proyecto: "genera el skill de convenciones", "genera el skill".
+description: 'Use cuando existe un resumen de arquitectura (architecture-summary.md + state.json en .architecture-clone/) y hay que generar el SKILL.md de convenciones del proyecto: "genera el skill de convenciones", "genera el skill".'
 ---
 
 # architecture-generate

@@ -1,6 +1,6 @@
 ---
 name: architecture-validate
-description: Use cuando hay que verificar la continuidad del estado del pipeline architecture-clone antes de analizar o generar: "valida el estado", "revisa la continuidad", "¿está todo en orden?". Comprueba state.json contra el contrato y contra los artefactos en disco.
+description: 'Use cuando hay que verificar la continuidad del estado del pipeline architecture-clone antes de analizar o generar: "valida el estado", "revisa la continuidad", "¿está todo en orden?". Comprueba state.json contra el contrato y contra los artefactos en disco.'
 ---
 
 # architecture-validate

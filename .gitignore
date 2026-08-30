@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Estado local de herramientas y observaciones; no forma parte de los plugins.
+.agents/skills/
+skill-observations/
+cross-cutting-principles.md
+skills-lock.json
+
+# Skill experimental independiente, todavía fuera del marketplace.
+heroui-native-to-rn-stylesheet/

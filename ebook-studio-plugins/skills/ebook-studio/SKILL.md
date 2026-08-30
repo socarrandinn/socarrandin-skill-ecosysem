@@ -1,6 +1,6 @@
 ---
 name: ebook-studio
-description: Orquestador maestro del pipeline de ebooks para Amazon KDP. Decide qué skill ejecutar según state.json. Usar SIEMPRE al inicio: "haz un ebook", "/ebook", "sigue con mi libro". Cargar esta skill primero, después delegar a las steps.
+description: 'Orquestador maestro del pipeline de ebooks para Amazon KDP. Decide qué skill ejecutar según state.json. Usar SIEMPRE al inicio: "haz un ebook", "/ebook", "sigue con mi libro". Cargar esta skill primero, después delegar a las steps.'
 ---
 
 # ebook-studio

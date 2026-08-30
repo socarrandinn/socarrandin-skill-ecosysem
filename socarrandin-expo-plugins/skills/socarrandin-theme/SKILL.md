@@ -1,6 +1,6 @@
 ---
 name: socarrandin-theme
-description: Usar al trabajar con colores, tema claro/oscuro, tipografía, spacing o presentación de errores en apps del monorepo socarrandin-expo-ecosystem. Obliga a tokens de @socarrandin/ui (useAppColors, ThemeProvider, useTheme, Fonts, Spacing, Radii) y al sistema de errores (ErrorAlert, useErrorResolver) en lugar de hex hardcodeados o manejo de errores manual. Triggers: colores, dark mode, cambiar tema, estilo de texto, mostrar error de API, alert de error, error resolver.
+description: 'Usar al trabajar con colores, tema claro/oscuro, tipografía, spacing o presentación de errores en apps del monorepo socarrandin-expo-ecosystem. Obliga a tokens de @socarrandin/ui (useAppColors, ThemeProvider, useTheme, Fonts, Spacing, Radii) y al sistema de errores (ErrorAlert, useErrorResolver) en lugar de hex hardcodeados o manejo de errores manual. Triggers: colores, dark mode, cambiar tema, estilo de texto, mostrar error de API, alert de error, error resolver.'
 ---
 
 # socarrandin-theme

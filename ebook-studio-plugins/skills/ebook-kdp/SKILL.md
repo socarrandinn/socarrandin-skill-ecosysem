@@ -1,6 +1,6 @@
 ---
 name: ebook-kdp
-description: Genera metadata KDP lista para pegar: título, subtítulo, descripción, 7 keywords, categorías. Usar tras cover o "prepara KDP".
+description: 'Genera metadata KDP lista para pegar: título, subtítulo, descripción, 7 keywords, categorías. Usar tras cover o "prepara KDP".'
 ---
 
 # ebook-kdp

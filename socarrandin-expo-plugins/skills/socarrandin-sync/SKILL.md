@@ -1,6 +1,6 @@
 ---
 name: socarrandin-sync
-description: Usar para mantener actualizados y desplegar los skills de uso de los packages @socarrandin del monorepo socarrandin-expo-ecosystem. Re-lee packages/*/src, verifica que los patrones y rutas citadas en los skills sigan vigentes, re-curza el contenido si cambió, y copia a .agents/skills y .claude/skills. Triggers: "re-curza", "actualiza los skills", "sync de skills", "desplega los skills", "los packages cambiaron".
+description: 'Usar para mantener actualizados y desplegar los skills de uso de los packages @socarrandin del monorepo socarrandin-expo-ecosystem. Re-lee packages/*/src, verifica que los patrones y rutas citadas en los skills sigan vigentes, re-curza el contenido si cambió, y copia a .agents/skills y .claude/skills. Triggers: "re-curza", "actualiza los skills", "sync de skills", "desplega los skills", "los packages cambiaron".'
 ---
 
 # socarrandin-sync

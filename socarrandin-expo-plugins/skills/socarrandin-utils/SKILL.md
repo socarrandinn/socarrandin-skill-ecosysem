@@ -1,6 +1,6 @@
 ---
 name: socarrandin-utils
-description: Usar al necesitar utilidades compartidas o tipos comunes en apps del monorepo socarrandin-expo-ecosystem: cn(), mergeStyles, useDebouncedValue, useTheme, y tipos IImage/IImageMedia/IPhoto. Obliga a importar desde @socarrandin/utils y @socarrandin/types en lugar de reimplementar utilidades o definir tipos duplicados. Triggers: merge de clases, condicional de estilos, debounce, tipos de imagen, tipos comunes.
+description: 'Usar al necesitar utilidades compartidas o tipos comunes en apps del monorepo socarrandin-expo-ecosystem: cn(), mergeStyles, useDebouncedValue, useTheme, y tipos IImage/IImageMedia/IPhoto. Obliga a importar desde @socarrandin/utils y @socarrandin/types en lugar de reimplementar utilidades o definir tipos duplicados. Triggers: merge de clases, condicional de estilos, debounce, tipos de imagen, tipos comunes.'
 ---
 
 # socarrandin-utils

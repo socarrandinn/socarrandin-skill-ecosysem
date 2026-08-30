@@ -1,0 +1,18 @@
+{
+  "name": "architecture-clone-plugins",
+  "version": "1.0.0",
+  "description": "Analiza una codebase y genera convenciones reutilizables basadas en evidencia.",
+  "author": { "name": "socarrandin" },
+  "license": "MIT",
+  "keywords": ["architecture", "codebase", "conventions", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Architecture Clone",
+    "shortDescription": "Clona convenciones reales de una codebase",
+    "longDescription": "Analiza estructura, stack y patrones de un proyecto para generar una skill de convenciones verificable.",
+    "developerName": "socarrandin",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Analiza este proyecto y genera sus convenciones."]
+  }
+}

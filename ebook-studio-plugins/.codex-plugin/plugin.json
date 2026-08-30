@@ -1,0 +1,18 @@
+{
+  "name": "ebook-studio-plugins",
+  "version": "1.0.0",
+  "description": "Pipeline editorial con estado para crear ebooks listos para preparar en KDP.",
+  "author": { "name": "socarrandin" },
+  "license": "MIT",
+  "keywords": ["ebook", "publishing", "kdp", "writing"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ebook Studio",
+    "shortDescription": "Pipeline editorial para ebooks",
+    "longDescription": "Guía idea, investigación, escritura, edición, formato, portada y preparación de metadata mediante fases reanudables.",
+    "developerName": "socarrandin",
+    "category": "Writing",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Ayúdame a crear un ebook desde la idea."]
+  }
+}

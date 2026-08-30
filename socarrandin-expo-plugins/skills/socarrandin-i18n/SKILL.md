@@ -1,6 +1,6 @@
 ---
 name: socarrandin-i18n
-description: Usar al agregar textos traducibles, cambiar idioma o configurar i18n en apps del monorepo socarrandin-expo-ecosystem. Obliga a I18nProvider + useI18n de @socarrandin/i18n (i18next) en lugar de strings hardcodeados o estado de idioma manual. Triggers: t(), traducciones, textos, cambiar idioma, locale, resources i18n.
+description: 'Usar al agregar textos traducibles, cambiar idioma o configurar i18n en apps del monorepo socarrandin-expo-ecosystem. Obliga a I18nProvider + useI18n de @socarrandin/i18n (i18next) en lugar de strings hardcodeados o estado de idioma manual. Triggers: t(), traducciones, textos, cambiar idioma, locale, resources i18n.'
 ---
 
 # socarrandin-i18n

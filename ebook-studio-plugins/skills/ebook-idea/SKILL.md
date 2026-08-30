@@ -1,6 +1,6 @@
 ---
 name: ebook-idea
-description: Encuesta de preferencias para nuevo ebook (mercado, idioma, nicho, audiencia, tono, longitud, fuentes). Usar cuando empieza un libro nuevo o se reinicia el tema. Trigger: "libro nuevo", "nuevo ebook", "quiero escribir sobre".
+description: 'Encuesta de preferencias para nuevo ebook (mercado, idioma, nicho, audiencia, tono, longitud, fuentes). Usar cuando empieza un libro nuevo o se reinicia el tema. Trigger: "libro nuevo", "nuevo ebook", "quiero escribir sobre".'
 ---
 
 # ebook-idea
