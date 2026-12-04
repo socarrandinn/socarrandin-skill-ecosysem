@@ -16,7 +16,7 @@ recuerdo bruto → ficha factual → memoria narrativa → guion por escenas
 Los datos personales no se guardan dentro del plugin. Inicializa un archivo de trabajo independiente:
 
 ```powershell
-python vida-en-historias-plugins/skills/vida-en-historias/scripts/init_archive.py ./mi-vida-en-historias
+python plugins/vida-en-historias-plugins/skills/vida-en-historias/scripts/init_archive.py ./mi-vida-en-historias
 ```
 
 Esto crea:

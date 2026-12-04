@@ -11,7 +11,7 @@ Mantener los skills de área del plugin `socarrandin-expo-plugins` alineados con
 
 ## Rutas
 
-- **Fuente de verdad**: `E:\MY\_TOOLS\socarrandin-skills-ecosysem\socarrandin-expo-plugins\skills\`
+- **Fuente de verdad**: `plugins/socarrandin-expo-plugins/skills/` dentro de este repositorio.
 - **Código a verificar**: `E:\MY\_TOOLS\socarrandin-expo-ecosystem\packages\*\src\`
 - **Destinos de despliegue**: `E:\MY\_TOOLS\socarrandin-expo-ecosystem\.agents\skills\` y `E:\MY\_TOOLS\socarrandin-expo-ecosystem\.claude\skills\`
 
@@ -23,7 +23,7 @@ Mantener los skills de área del plugin `socarrandin-expo-plugins` alineados con
    - Cada ejemplo con evidencia `archivo:linea` sigue apuntando a un archivo real (o al menos a un archivo que exista; actualizar `:linea` si cambió)
    - Cada prop/variant/hook documentado sigue en la firma
 2. **Detectar drift**: si un componente se renombró, movió de carpeta, cambió de props o desapareció → re-curzar el contenido: actualizar el catálogo, ejemplos y anti-patterns del skill afectado contra el código real.
-3. **Actualizar fuentes**: editar los SKILL.md en `socarrandin-expo-plugins/skills/` (fuente de verdad), NO los destinos.
+3. **Actualizar fuentes**: editar los SKILL.md en `plugins/socarrandin-expo-plugins/skills/` (fuente de verdad), NO los destinos.
 4. **Desplegar**: copiar cada carpeta `skills/<nombre>/SKILL.md` a `.agents/skills/<nombre>/SKILL.md` y a `.claude/skills/<nombre>/SKILL.md`. Borrar skills de área que ya no existan en la fuente.
 5. **Verificar**: tras copiar, confirmar que el frontmatter `name:` coincide con el nombre de carpeta y que no quedaron skills huérfanos en los destinos.
 
@@ -36,5 +36,5 @@ Mantener los skills de área del plugin `socarrandin-expo-plugins` alineados con
 
 ## Verificación
 
-- `rg -l "socarrandin" E:\MY\_TOOLS\socarrandin-expo-ecosystem\.agents\skills\socarrandin-*\SKILL.md` matchea los 7 skills desplegados
+- `rg -l "socarrandin" "E:\MY\_TOOLS\socarrandin-expo-ecosystem\.agents\skills" -g "**/socarrandin-*/SKILL.md"` enumera las skills desplegadas; contrasta la lista con la fuente antes de dar el sync por completo.
 - No hay diffs entre la fuente y los destinos (comparar `skills/*` vs `.agents/skills/*` y `.claude/skills/*`)

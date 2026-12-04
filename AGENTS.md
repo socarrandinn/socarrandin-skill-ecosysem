@@ -1,7 +1,7 @@
 # Instrucciones para mantener este framework
 
 - Antes de crear o editar skills, usa `task-observer` y `skill-creator` si están disponibles.
-- Trata cada carpeta `*-plugins` como una unidad de distribución independiente.
+- Trata cada carpeta `plugins/*-plugins` como una unidad de distribución independiente.
 - Conserva la separación: orquestador para routing, skill especializada para ejecución.
 - No dupliques una skill entre plugins; si aparece una capacidad transversal real, extráela a un plugin compartido.
 - No modifiques copias desplegadas en otros repositorios: la fuente de verdad está aquí.

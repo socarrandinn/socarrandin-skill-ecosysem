@@ -6,25 +6,25 @@
   "plugins": [
     {
       "name": "socarrandin-expo-plugins",
-      "source": { "source": "local", "path": "./socarrandin-expo-plugins" },
+      "source": { "source": "local", "path": "./plugins/socarrandin-expo-plugins" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Developer Tools"
     },
     {
       "name": "architecture-clone-plugins",
-      "source": { "source": "local", "path": "./architecture-clone-plugins" },
+      "source": { "source": "local", "path": "./plugins/architecture-clone-plugins" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Developer Tools"
     },
     {
       "name": "ebook-studio-plugins",
-      "source": { "source": "local", "path": "./ebook-studio-plugins" },
+      "source": { "source": "local", "path": "./plugins/ebook-studio-plugins" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Writing"
     },
     {
       "name": "vida-en-historias-plugins",
-      "source": { "source": "local", "path": "./vida-en-historias-plugins" },
+      "source": { "source": "local", "path": "./plugins/vida-en-historias-plugins" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Writing"
     }

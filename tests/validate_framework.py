@@ -10,6 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PLUGIN_ROOT = ROOT / "plugins"
 MARKETPLACE_PATH = ROOT / ".agents" / "plugins" / "marketplace.json"
 PLUGINS = {
     "architecture-clone-plugins": "architecture-clone",
@@ -72,7 +73,7 @@ def main() -> int:
             fail(errors, MARKETPLACE_PATH, f"duplicate marketplace entry: {name}")
         marketplace_plugins[name] = entry
 
-        expected_path = f"./{name}"
+        expected_path = f"./plugins/{name}"
         if entry.get("source") != {"source": "local", "path": expected_path}:
             fail(errors, MARKETPLACE_PATH, f"{name} source must point to {expected_path}")
         policy = entry.get("policy", {})
@@ -87,7 +88,7 @@ def main() -> int:
         fail(errors, MARKETPLACE_PATH, "entries must match the declared plugin folders")
 
     for folder, orchestrator in PLUGINS.items():
-        plugin = ROOT / folder
+        plugin = PLUGIN_ROOT / folder
         manifest_path = plugin / ".codex-plugin" / "plugin.json"
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

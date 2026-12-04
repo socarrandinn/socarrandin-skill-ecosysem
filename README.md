@@ -11,7 +11,7 @@ Colección de plugins reutilizables para ChatGPT y Codex. Cada plugin agrupa una
 | `ebook-studio-plugins` | `ebook-studio` | Crear ebooks mediante un pipeline editorial reanudable. |
 | `vida-en-historias-plugins` | `vida-en-historias` | Transformar recuerdos reales en relatos y guiones visuales sin inventar hechos. |
 
-Cada carpeta `*-plugins` es una unidad de distribución independiente. El marketplace de la raíz permite descubrir e instalar cualquiera de ellas sin copiar skills manualmente.
+Cada carpeta bajo `plugins/` es una unidad de distribución independiente. El marketplace de la raíz permite descubrir e instalar cualquiera de ellas sin copiar skills manualmente.
 
 ## Instalar desde GitHub
 
@@ -63,6 +63,22 @@ codex plugin add <plugin>@socarrandin-skills
 ## Arquitectura
 
 ```text
+.
+├── .agents/plugins/marketplace.json  # catálogo instalable
+├── plugins/                          # unidades distribuibles
+│   ├── architecture-clone-plugins/
+│   ├── ebook-studio-plugins/
+│   ├── socarrandin-expo-plugins/
+│   └── vida-en-historias-plugins/
+├── docs/                             # diseño y decisiones históricas
+├── tests/                            # validación transversal
+├── AGENTS.md                         # reglas para agentes mantenedores
+└── README.md                         # entrada para usuarios y contribuidores
+```
+
+Flujo de ejecución interno de un plugin:
+
+```text
 petición del usuario
         ↓
 skill orquestadora (selecciona el flujo)
@@ -73,8 +89,8 @@ preflight / escenarios (demuestran el resultado)
 ```
 
 - El catálogo vive en `.agents/plugins/marketplace.json`.
-- Cada plugin declara `.codex-plugin/plugin.json` y descubre sus skills desde `./skills/`.
-- Cada skill vive en `skills/<nombre>/SKILL.md` y tiene `name` y `description` discriminantes.
+- Cada plugin declara `plugins/<plugin>/.codex-plugin/plugin.json` y descubre sus skills desde `./skills/`.
+- Cada skill vive en `plugins/<plugin>/skills/<nombre>/SKILL.md` y tiene `name` y `description` discriminantes.
 - Los orquestadores enrutan; las skills especializadas ejecutan.
 - El estado persistente pertenece al proyecto del usuario, nunca al plugin instalado.
 - Los scripts deterministas viven junto a la skill que los utiliza y usan rutas relativas.
@@ -87,7 +103,7 @@ Ejecuta el preflight general desde la raíz:
 python tests/validate_framework.py
 ```
 
-El preflight comprueba el marketplace, los manifiestos, los nombres únicos, el frontmatter, los recursos relativos y la presencia de cada orquestador. Los escenarios de comportamiento específicos están en `*/tests/SCENARIOS.md`.
+El preflight comprueba el marketplace, los manifiestos, los nombres únicos, el frontmatter, los recursos relativos y la presencia de cada orquestador. Los escenarios de comportamiento específicos están en `plugins/*/tests/SCENARIOS.md`.
 
 ## Compatibilidad
 
